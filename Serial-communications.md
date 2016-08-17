@@ -1,0 +1,127 @@
+# Rlieh serial communications guide
+Rlieh is able to communicate through the serial/uart port.
+The default speed is 500000 bauds.
+
+The serial port outputs nothing unless a commend is issued. The amount of outputs changes in function
+of the verbosity setting.
+
+Here is the protocol used.
+
+
+## lcd commands
+### printing something on a line : lcd01
+format : **lcd01:RR:CL**
+RR represents the line, on two characters, and CL represents the column, also on two characters.
+It will thus print on the selected line (first line is 0), starting at the CL position on the line (0 is the first position)
+
+### clearing a line : lcd02
+format : **lcd02:LL**
+It clears the specified line. LL must be on two characters (int).
+If the LCD was in automatic mode, it switches to temporary managed mode.
+
+### Clear the entire lcd : lcd03
+format : **lcd03**
+there is no argument for this command. It clears the whole LCD.
+If the LCD was in automatic mode, it switches to temporary managed mode.
+
+### Turning the LCD back light off : lcd04
+format : **lcd04**
+there is no argument for this command. It shuts the back light of the LCD off.
+If the LCD was in automatic mode, it switches to temporary managed mode.
+
+### Turning the LCD back light on : lcd05
+format : **lcd05**
+there is no argument for this command. It turns the back light of the LCD on.
+If the LCD was in automatic mode, it switches to temporary managed mode.
+
+## variables settings and printing
+All the commands consist of a 5 characters command, followed or not by arguments. Each field is separated by ':'.
+**commd** prints the corresponding variable
+**commd:value** sets the corresponding variable to value
+
+### Verbosity : verbo
+format : **verbo:X**
+Sets the verbosity of the system, i.e. how much it will output things on the serial port.
+X must be a single character, and the value must be within this list : 
+* **0**=silent (the system ouptuts nothing on the serial port)
+* **1**=normal (the system outputs things when asked, normal behaviour)
+* **2**=errors (same as normal, and errors are also printed on the serial port)
+* **3**=debug  (the system prints all of the above, but also messages for most of the actions)
+
+### lcd temporary managed timeout : lcdto
+format : **lcdto:XX**
+XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the LCD.
+It does not affect managed mode. X can be any size.
+value in seconds.
+
+### lcd mode : lcdmd
+format : **lcdmd:X**
+Sets the mode for the LCD, between auto, managed and temporary managed. The value of X must be one of the following : 
+* 0=AUTO      	     (fully auto mode)
+* 1=MANAGED          (managed by the pi)
+* 2=TEMPO_MANAGED    (temporarily managed by the pi)
+
+
+### lights temporary managed timout : ligto
+format : **ligto:XX**
+XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the lights.
+It does not affect managed mode. X can be any size.
+value in seconds.
+
+### lights mode : ligmd
+format : **liqft:X**
+Sets the mode for the lights , between auto, managed and temporary managed. The value of X must be one of the following : 
+* 0=AUTO      	     (fully auto mode)
+* 1=MANAGED          (managed by the pi)
+* 2=TEMPO_MANAGED    (temporarily managed by the pi)
+
+### lights quick fade time : liqft
+format : **liqft:XX**
+XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
+value in milliseconds, delay between 2 modifications of thePWM rate
+
+### lights slow fade time : lisft
+format : **lisft:XX**
+XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
+value in milliseconds, delay between 2 modifications of thePWM rate
+
+
+### lights turn on hour in auto mode : ligh1
+format : **ligh1:XX**
+XX is the hour of the day at which the system should start fading out in AUTO mode(int)
+
+### lights turn off hour in auto mode : ligh2
+format : **ligh2:XX**
+XX is the hour of the day at which the system should start fading out in AUTO mode(int)
+
+## Lights control
+### setting lights to fade in : li_fi
+format : li_fi:XX
+XX is the ID of the light to fade.
+If XX==00, all lights will be affected.
+numerotation thus begins at 1 here.
+
+### setting lights to fade in : li_fo
+format : **li_fo:XX**
+XX is the ID of the light to fade.
+If XX==00, all lights will be affected.
+numerotation thus begins at 1 here.
+
+### set lights instantly to a state, without fading : liset
+format : **liset:XX:Y**
+XX is the ID of the light to set.
+If XX==00, all lights will be affected.
+numerotation thus begins at 1 here.
+Y is the desired status, 0 for off, 1 for on
+
+## reading sensors values
+### get temperatures : getTC
+returns the Temperature in Centigrade degrees.
+format : **getTC:XX**
+XX is the ID of the temperature sensor to print.
+If XX==00, all sensors will be printed at once, separated by a semicolumn  ';'.
+numerotation thus begins at 1 here.
+
+
+if the no command is recognized, there will be an error message if the verbosity is set to error or more.
+
