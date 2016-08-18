@@ -96,7 +96,7 @@ XX is the hour of the day at which the system should start fading out in AUTO mo
 format : **ligh2:XX**
 XX is the hour of the day at which the system should start fading out in AUTO mode(int)
 
-### set lights fan speed to quick speed : lisqf
+### set lights fade speed to quick speed : lisqf
 format : **lisqf:XX**
 XX is the ID of the light to set to quick fade speed.
 If XX==00, all lights will be affected.
