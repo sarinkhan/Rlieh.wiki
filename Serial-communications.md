@@ -94,24 +94,47 @@ XX is the hour of the day at which the system should start fading out in AUTO mo
 format : **ligh2:XX**
 XX is the hour of the day at which the system should start fading out in AUTO mode(int)
 
+### set lights fan speed to quick speed : lisqf
+format : **lisqf:XX**
+XX is the ID of the light to set to quick fade speed.
+If XX==00, all lights will be affected.
+numbering thus begins at 1 here.
+
+
+### set light fade speed to slow (regular) speed : lissf
+format : **lissf:XX**
+XX is the ID of the light to set to slow fade speed.
+If XX==00, all lights will be affected.
+numbering thus begins at 1 here.
+
+
+### set light fade speed to parameter value : lisfs
+format : **lisfs:XX:YY**
+XX is the ID of the light to set to quick fade speed.
+If XX==00, all lights will be affected.
+numbering thus begins at 1 here.
+YY is the desired fade speed, in milliseconds.
+YY can be any size (within reason), positive value.
+
+
 ## Lights control
 ### setting lights to fade in : li_fi
 format : li_fi:XX
 XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
-numerotation thus begins at 1 here.
+numbering thus begins at 1 here.
 
 ### setting lights to fade in : li_fo
 format : **li_fo:XX**
 XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
-numerotation thus begins at 1 here.
+numbering thus begins at 1 here.
 
 ### set lights instantly to a state, without fading : liset
 format : **liset:XX:Y**
 XX is the ID of the light to set.
 If XX==00, all lights will be affected.
-numerotation thus begins at 1 here.
+numbering thus begins at 1 here.
 Y is the desired status, 0 for off, 1 for on
 
 ## reading sensors values
@@ -119,8 +142,8 @@ Y is the desired status, 0 for off, 1 for on
 returns the Temperature in Centigrade degrees.
 format : **getTC:XX**
 XX is the ID of the temperature sensor to print.
-If XX==00, all sensors will be printed at once, separated by a semicolumn  ';'.
-numerotation thus begins at 1 here.
+If XX==00, all sensors will be printed at once, separated by a semicolon  ';'.
+numbering thus begins at 1 here.
 
 
 if the no command is recognized, there will be an error message if the verbosity is set to error or more.
