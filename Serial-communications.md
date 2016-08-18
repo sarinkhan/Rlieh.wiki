@@ -10,9 +10,10 @@ Here is the protocol used.
 
 ## lcd commands
 ### printing something on a line : lcd01
-format : **lcd01:RR:CL**
+format : **lcd01:RR:CL:MESSAGE**
 RR represents the line, on two characters, and CL represents the column, also on two characters.
-It will thus print on the selected line (first line is 0), starting at the CL position on the line (0 is the first position)
+It will thus print on the selected line (first line is 0), starting at the CL position on the line (0 is the first position).
+MESSAGE represents the tex to be printed.
 
 ### clearing a line : lcd02
 format : **lcd02:LL**
