@@ -5,7 +5,7 @@ On this page, we'll describe the hardware used by Rlieh.
 * 1 Raspberry Pi Zero
 * 0-4 waterproof DS18B20 (temperature sensors, for water) OR
 * 0-4 regular DS18B20 (temp sensors for air, or anything that's not wet)
-* 0-1 DHT11/DH22/AM2302 (temp/humidity sensor)
+* 0-1 DHT11/DHT22/AM2302 (temp/humidity sensor)
 * 1 DS3231 RTC module for Pi (RTC module for time keeping on the Arduino)
 * 1 I2C 4x20 LCD, or 1 4X20 parallel (HD44780 or similar) LCD and 1 I2C LCD module (YFrobot or similar)
 * 1 short wifi module (short enough to fit the box, or use a cable adapter)
