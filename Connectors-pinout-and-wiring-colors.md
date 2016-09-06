@@ -51,7 +51,7 @@ Note that the cable colours are for readability of the circuit, and it's not nee
 I'd recommend to buy a good length of red and black (say 10m), less yellow and blue (5m) and quite less green (2m).
 I overestimated by quite a lot the required length if you only do one Rlieh, but the cables should be useful for other projects. And having spare lengths allow you to have long cables where wanted, but also make mistakes and replace the cable if needs be.
 
-Here is a link on a seller on aliexpress that sells such cables on rolls. Those are a little more expensive than without the rolls but a LOT tidier and compact than the rat's nest that you'll get after a while without the roll :)
+Here is [a link on a seller on aliexpress that sells such cables on rolls](https://www.aliexpress.com/item/10M-32-8FT-26-AWG-Flexible-Silicone-Wire-RC-Cable-26AWG-30-0-08TS-Outer-Diameter/32675592367.html). Those slightly more expensive than without the rolls but a LOT tidier and compact than the rat's nest that you'll get after a while without the roll :)
 
 ## Digital sensors
 When viewing the connector from the side with the 3 small windows, the pinout will be the following : 
