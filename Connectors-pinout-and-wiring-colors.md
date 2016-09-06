@@ -14,17 +14,17 @@ For 3 pins connectors, we used .... connectors, that can only be plugged in one 
 ## Digital sensors
 When viewing the connector from the side with the 3 small windows, the pinout will be the following : 
 
-| GND     | VCC         | Signal     |
-| ------- |:-------:    | -----:     |
 | black   | red         | blue       |
+| ------- |:-------:    | -----:     |
+| GND     | VCC         | Signal     |
 | ground  |+VCC(5v/3.3V)| digital pin|
 
 
 ## Analog sensors
 When viewing the connector from the side with the 3 small windows, the pinout will be the following : 
 
-| GND     | VCC         | Signal    |
-| ------- |:-------:    | -----:    |
 | black   | red         | yellow    |
+| ------- |:-------:    | -----:    |
+| GND     | VCC         | Signal    |
 | ground  |+VCC(5v/3.3V)| analog pin|
 
