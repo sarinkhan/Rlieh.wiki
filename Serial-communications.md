@@ -156,10 +156,11 @@ In order to program new functionalities, it will be necessary to send commands f
 ### Minimal code to send a command, without answer.
 If we want to send a command and don't care for the answer, here is the minimal code. In this example, we'll ask the system to fade the lights in.
 
-
+```python
     import serial
     uart_speed=115200
     uart_timeout=0.01
     ser =  serial.Serial('/dev/ttyAMA0', uart_speed, timeout=uart_timeout)
     ser.write("li_fi:XX")
+```
 
