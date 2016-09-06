@@ -1,13 +1,13 @@
 # Rlieh serial communications guide
 Rlieh is able to communicate through the serial/uart port.
-The default speed is 500000 bauds.
+The default speed is 115200 bauds, and the timout is 50ms, so 0.05s.
 
 The serial port outputs nothing unless a commend is issued. The amount of outputs changes in function
 of the verbosity setting.
 
-Here is the protocol used.
+In order to communicate with the Arduino part, one can simply plug the USB cable, put the "don't reset on serial connection " jumper, and open the serial port at 115200 bauds, with a 0.05s timeout, then send commands.
 
-
+Now, we'll describe the communication protocol used.
 ## lcd commands
 ### printing something on a line : lcd01
 format : **lcd01:RR:CL:MESSAGE**
@@ -149,4 +149,12 @@ numbering thus begins at 1 here.
 
 
 if the no command is recognized, there will be an error message if the verbosity is set to error or more.
+
+## Communicate in python & sample codes
+In order to program new functionalities, it will be necessary to send commands from the Pi to the Arduino and get the response if it exists. We will now see how to do that in python. Note that this will also work on any computer with the adequate version of python, and able to talk to the serial port (USB or UART).
+
+### Minimal code to send a command, without answer.
+If we want to send a command and don't care for the answer, here is the minimal code. In this example, we'll ask the system to fade the lights in.
+
+
 
