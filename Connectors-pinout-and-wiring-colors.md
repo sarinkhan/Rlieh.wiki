@@ -9,7 +9,20 @@ Having VCC and GND nearby means that we can twist the wires to reduce the electr
 As for the I2C sensors, we simply used the pinout of the I2C add-on for LCDs.
 
 ## Connectors
-For 3 pins connectors, we used .... connectors, that can only be plugged in one way.
+For 2,3 and 4 pins connectors, we used KF2510, in 2,3 and 4 pins versions. All of those connectors can only be plugged one way. It should thus be impossible to plug a device backward and fry something. The connectors also stay in place quite well, their only downside is their height if the circuit must be compact.
+The male connectors are directly soldered on the boards, whereas the female part has metal bits that must be crimped to the cable. A crimping connector is the tool to use, but it can be done with pointy pliers. For a good contact when not using a crimping tool, i remove the cable sleeve on a small bit of the cable, and insert it in the crimp so that the sleeve is in contact with the first pair of tabs, and only the second pair of tabs comes in contact with the metallic wire. I then compress the tabs onto the cable sleeve to lock it in place, then the second pair of tabs on the metallic wire, then a small solder spot on this very part. Since the sleeve is in the crimp, it won't break at the solder point. Until now, i had no cables breaking, although i mistreated some of them quite heavily.
+Here are some links to connectors kits on aliexpress : 
+* [KF2510-2pin with male and female connectors and crimps](https://www.aliexpress.com/store/product/50set-lot-KF2510-KF2510-2-connector-2-54mm-2pin-free-shipping/1110249_32598382048.html)
+* [KF2510-3pin with male and female connectors and crimps](http://www.aliexpress.com/item/50set-lot-KF2510-KF2510-3-connector-2-54mm-3pin-free-shipping/32598585132.html)
+* [KF2510-4pin with male and female connectors and crimps](https://www.aliexpress.com/store/product/50set-lot-KF2510-KF2510-4-connector-2-54mm-4pin-free-shipping/1110249_32600475156.html)
+
+
+Also, if you are looking for a crimping tool, you can [read this discussion on eevblog about such tools, with links](http://www.eevblog.com/forum/reviews/crimping-dupont-vh-xh-ph-and-kf2510/).
+
+
+## Cables
+As for cables, the go to cable is 
+
 
 ## Digital sensors
 When viewing the connector from the side with the 3 small windows, the pinout will be the following : 
@@ -27,6 +40,9 @@ When viewing the connector from the side with the 3 small windows, the pinout wi
 | ------- |:-------:    | -----:    |
 | GND     | VCC         | Signal    |
 | ground  |+VCC(5v/3.3V)| analog pin|
+
+
+
 
 
 ## I2C sensors
