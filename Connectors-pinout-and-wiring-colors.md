@@ -28,3 +28,13 @@ When viewing the connector from the side with the 3 small windows, the pinout wi
 | GND     | VCC         | Signal    |
 | ground  |+VCC(5v/3.3V)| analog pin|
 
+
+## I2C sensors
+When viewing the connector from the side with the 4 small windows, the pinout will be the following : 
+
+| black   | red         | green     | yellow   |
+| ------- |:-------:    | -----:    | -----:   |
+| GND     | VCC         |    SDA    | SCL      |
+| ground  |+VCC(5v/3.3V)|    A4     | A5       |
+
+
