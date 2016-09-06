@@ -154,13 +154,36 @@ if the no command is recognized, there will be an error message if the verbosity
 In order to program new functionalities, it will be necessary to send commands from the Pi to the Arduino and get the response if it exists. We will now see how to do that in python. Note that this will also work on any computer with the adequate version of python, and able to talk to the serial port (USB or UART).
 
 ### Minimal code to send a command, without answer.
-If we want to send a command and don't care for the answer, here is the minimal code. In this example, we'll ask the system to fade the lights in.
+If we want to send a command and don't care for the answer, here is the minimal code. In this example, we'll ask the system to fade all the lights in(li_fi to fade in, argument 00 for all lights).
+
+```python
+#needed for serial communications
+import serial
+#the serial port on the system, may change, this is good on the pi
+serial_device='/dev/ttyAMA0'
+#communication speed, in bauds. Must be the same as in the arduino code.
+uart_speed=115200
+#timeout delay. Same as in arduino code.
+uart_timeout=0.05
+#opening the serial port with the specified parameters
+ser =  serial.Serial(serial_device, uart_speed, timeout=uart_timeout)
+#sending the command to the serial port
+ser.write("li_fi:00")
+```
+
+### Send a command, read the answer and print it.
+This time, we'll send a command, and read the answer. Note that all commands don't return answers, depending on the verbosity. In this example, we'll ask for the temperature of the first probe.
 
 ```python
 import serial
+serial_device='/dev/ttyAMA0'
 uart_speed=115200
-uart_timeout=0.01
-ser =  serial.Serial('/dev/ttyAMA0', uart_speed, timeout=uart_timeout)
-ser.write("li_fi:XX")
+uart_timeout=0.05
+ser =  serial.Serial(serial_device, uart_speed, timeout=uart_timeout)
+ser.write("getTC:01")
+#now we read  the returned value :
+T1 = ser.readline()
+#the following line simply prints it.
+print(T1)
 ```
 
