@@ -22,6 +22,7 @@ When viewing the connector from the side with the 3 small windows, the pinout wi
 
 ## Analog sensors
 When viewing the connector from the side with the 3 small windows, the pinout will be the following : 
+
 | GND     | VCC         | Signal    |
 | ------- |:-------:    | -----:    |
 | black   | red         | yellow    |
