@@ -73,11 +73,12 @@ X must be a single character, and the value must be within this list :
 * **1**=normal (the system outputs things when asked, normal behaviour)
 * **2**=errors (same as normal, and errors are also printed on the serial port)
 * **3**=debug  (the system prints all of the above, but also messages for most of the actions)
-example reading verbosity :
+
+example reading :
 ```
 verbo
 ``` 
-example setting verbosity :
+example setting :
 ```
 verbo:1
 ``` 
@@ -87,6 +88,7 @@ format : **lcdto:XX**
 XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the LCD.
 It does not affect managed mode. X can be any size.
 value in seconds.
+
 example reading :
 ```
 lcdto
@@ -118,6 +120,7 @@ format : **ligto:XX**
 XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the lights.
 It does not affect managed mode. X can be any size.
 value in seconds.
+
 example reading :
 ```
 ligto
@@ -133,6 +136,7 @@ Sets the mode for the lights , between auto, managed and temporary managed. The 
 * 0=AUTO      	     (fully auto mode)
 * 1=MANAGED          (managed by the pi)
 * 2=TEMPO_MANAGED    (temporarily managed by the pi)
+
 example reading :
 ```
 ligmd
@@ -145,7 +149,8 @@ ligmd:0
 ### lights quick fade time : liqft
 format : **liqft:XX**
 XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
-value in milliseconds, delay between 2 modifications of thePWM rate
+value in milliseconds, delay between 2 modifications of thePWM rate.
+
 example reading :
 ```
 liqft
@@ -158,7 +163,8 @@ liqft:50
 ### lights slow fade time : lisft
 format : **lisft:XX**
 XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
-value in milliseconds, delay between 2 modifications of thePWM rate
+value in milliseconds, delay between 2 modifications of thePWM rate.
+
 example reading :
 ```
 lisft
@@ -170,7 +176,8 @@ lisft:7000
 
 ### lights turn on hour in auto mode : ligh1
 format : **ligh1:XX**
-XX is the hour of the day at which the system should start fading out in AUTO mode(int)
+XX is the hour of the day at which the system should start fading out in AUTO mode(int).
+
 example reading :
 ```
 ligh1
@@ -182,7 +189,7 @@ ligh1:08
 
 ### lights turn off hour in auto mode : ligh2
 format : **ligh2:XX**
-XX is the hour of the day at which the system should start fading out in AUTO mode(int)
+XX is the hour of the day at which the system should start fading out in AUTO mode(int).
 
 example reading :
 ```
@@ -198,6 +205,7 @@ format : **lisqf:XX**
 XX is the ID of the light to set to quick fade speed.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
+
 example reading :
 ```
 lisqf
@@ -213,6 +221,7 @@ format : **lissf:XX**
 XX is the ID of the light to set to slow fade speed.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
+
 example reading :
 ```
 lissf
@@ -230,6 +239,7 @@ If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 YY is the desired fade speed, in milliseconds.
 YY can be any size (within reason), positive value.
+
 example reading :
 ```
 lisfs
@@ -246,6 +256,7 @@ format : li_fi:XX
 XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
+
 example :
 ```
 li_fi:00
@@ -257,12 +268,22 @@ XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 
+example :
+```
+li_fo:02
+``` 
+
 ### set lights instantly to a state, without fading : liset
 format : **liset:XX:Y**
 XX is the ID of the light to set.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 Y is the desired status, 0 for off, 1 for on
+
+example :
+```
+liset:00:1
+``` 
 
 ## reading sensors values
 ### get temperatures : getTC
@@ -272,8 +293,13 @@ XX is the ID of the temperature sensor to print.
 If XX==00, all sensors will be printed at once, separated by a semicolon  ';'.
 numbering thus begins at 1 here.
 
+example :
+```
+getTC:01
+``` 
 
-if the no command is recognized, there will be an error message if the verbosity is set to error or more.
+
+If no command is recognized, there will be an error message if the verbosity is set to error or more.
 
 ## Communicate in python & sample codes
 In order to program new functionalities, it will be necessary to send commands from the Pi to the Arduino and get the response if it exists. We will now see how to do that in python. Note that this will also work on any computer with the adequate version of python, and able to talk to the serial port (USB or UART).
