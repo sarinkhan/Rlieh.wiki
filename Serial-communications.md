@@ -254,11 +254,7 @@ Numbering thus begins at 1 here.
 The returned value is a int.
 Since v1.0.
 
-Example reading :
-```
-lisqf
-``` 
-Example setting :
+Example :
 ```
 lisqf:01
 ``` 
@@ -272,11 +268,7 @@ Numbering thus begins at 1 here.
 The returned value is a int.
 Since v1.0.
 
-Example reading :
-```
-lissf
-``` 
-Example setting :
+Example :
 ```
 lissf:00
 ``` 
@@ -291,11 +283,8 @@ YY is the desired fade speed, in milliseconds.
 YY can be any size (within reason), positive value.
 Since v1.0.
 
-Example reading :
-```
-lisfs
-``` 
-Example setting :
+
+Example :
 ```
 lisfs:01:500
 ``` 
