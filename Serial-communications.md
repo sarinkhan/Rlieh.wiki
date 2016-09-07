@@ -250,9 +250,9 @@ ligh2:20
 format : **lisqf:XX**
 XX is the ID of the light to set to quick fade speed.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
 The returned value is a int.
-since v1.0
+Since v1.0.
 
 Example reading :
 ```
@@ -268,9 +268,9 @@ lisqf:01
 format : **lissf:XX**
 XX is the ID of the light to set to slow fade speed.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
 The returned value is a int.
-since v1.0
+Since v1.0.
 
 Example reading :
 ```
@@ -286,9 +286,10 @@ lissf:00
 format : **lisfs:XX:YY**
 XX is the ID of the light to set to quick fade speed.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
 YY is the desired fade speed, in milliseconds.
 YY can be any size (within reason), positive value.
+Since v1.0.
 
 Example reading :
 ```
@@ -305,7 +306,8 @@ lisfs:01:500
 format : li_fi:XX
 XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
+Since v1.0.
 
 Example :
 ```
@@ -316,7 +318,8 @@ li_fi:00
 format : **li_fo:XX**
 XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
+Since v1.0.
 
 Example :
 ```
@@ -327,8 +330,9 @@ li_fo:02
 format : **liset:XX:Y**
 XX is the ID of the light to set.
 If XX==00, all lights will be affected.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
 Y is the desired status, 0 for off, 1 for on
+Since v1.0.
 
 Example :
 ```
@@ -341,9 +345,9 @@ returns the Temperature in Centigrade degrees.
 format : **getTC:XX**
 XX is the ID of the temperature sensor to print.
 If XX==00, all sensors will be printed at once, separated by a semicolon  ';'.
-numbering thus begins at 1 here.
+Numbering thus begins at 1 here.
 The returned value is a float, with 2 decimals.
-since v1.1
+Since v1.1
 
 Example :
 ```
@@ -355,7 +359,7 @@ returns the Temperature in Centigrade degrees.
 format : **getTA**
 As of now, only one DHT sensor is supported, so no arguments are required.
 The returned value is a float, with 2 decimals.
-since v1.1
+Since v1.1
 
 Example :
 ```
@@ -375,11 +379,11 @@ getH1
 ``` 
 
 ### get heat index from DHT sensors : getHI
-returns the heat index in Centigrade degrees.
+Returns the heat index in Centigrade degrees.
 format : **getHI**
 As of now, only one DHT sensor is supported, so no arguments are required.
 The returned value is an float, with 2 decimals. This value is computed on the Arduino from the temperature and the humidity. It was included in the Adafruit library for the DHT sensors, so we included it, but it could be computed on the Raspberry Pi.
-since v1.1
+Since v1.1
 
 Example :
 ```
