@@ -323,6 +323,42 @@ example :
 getTC:01
 ``` 
 
+### get temperature from DHT sensors (air temp) : getTA
+returns the Temperature in Centigrade degrees.
+format : **getTA**
+As of now, only one DHT sensor is supported, so no arguments are required.
+The returned value is a float, with 2 decimals.
+since v1.1
+
+example :
+```
+getTA
+``` 
+
+### get humidity from DHT sensors : getH1
+returns the Temperature in percentage.
+format : **getH1**
+As of now, only one DHT sensor is supported, so no arguments are required.
+The returned value is an int, from 0 to 100 %.
+since v1.1
+
+example :
+```
+getH1
+``` 
+
+### get heat index from DHT sensors : getHI
+returns the heat index in Centigrade degrees.
+format : **getHI**
+As of now, only one DHT sensor is supported, so no arguments are required.
+The returned value is an float, with 2 decimals. This value is computed on the Arduino from the temperature and the humidity. It was included in the Adafruit library for the DHT sensors, so we included it, but it could be computed on the Raspberry Pi.
+since v1.1
+
+example :
+```
+getHI
+``` 
+
 
 If no command is recognized, there will be an error message if the verbosity is set to error or more.
 
