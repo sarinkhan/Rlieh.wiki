@@ -6,6 +6,7 @@
 * return the number of connected temp sensors
 * return if a DHT sensor is connected
 * return the type of DHT sensor
+
 ### Coming in V1.2
 * return the status of the lights
 * set the maximum light level
