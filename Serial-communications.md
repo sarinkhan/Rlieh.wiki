@@ -14,9 +14,9 @@ format :**led01:LN:RRR:GGG:BBB**
 LN represents the Led Number, from 0 to N-1, and it has to be on 2 chars. RRR, GGG, and BBB are the intensity of the Red, Green, and Blue channels.
 It has to be on 3 chars, with 000 being the channel off, and 255 the max value, with the channel fully on.
 LN starts at 0, but this will probably change in next version, beginning at 01, and 00 being reserved to set all LED to some state, in order to have an uniform behaviour of all commands.
-since v1.1
+Since v1.1
 
-example : 
+Example : 
 ```
 led01:01:128:000:128
 ``` 
@@ -26,9 +26,9 @@ Unlike the previous command, there is no need to pass down the led number
 RRR, GGG, and BBB are the intensity of the Red, Green, and Blue channels.
 It has to be on 3 chars, with 000 being the channel off, and 255 the max value, with the channel fully on.
 We are considering removing this command, so please don't use it in your programs until we have stated on this matter.
-since v1.1
+Since v1.1
 
-example : 
+Example : 
 ```
 led00:000:255:000
 ``` 
@@ -37,7 +37,7 @@ led00:000:255:000
 ### printing something on a line : lcd01
 format :**lcd01:RR:CL:MESSAGE**
 
-example : 
+Example : 
 ```
 lcd01:00:00:hello world
 ``` 
@@ -51,7 +51,7 @@ format : **lcd02:LL**
 It clears the specified line. LL must be on two characters (int).
 If the LCD was in automatic mode, it switches to temporary managed mode.
 
-example : 
+Example : 
 ```
 lcd02:00
 ``` 
@@ -61,7 +61,7 @@ format : **lcd03**
 there is no argument for this command. It clears the whole LCD.
 If the LCD was in automatic mode, it switches to temporary managed mode.
 
-example :
+Example :
 ```
 lcd03
 ``` 
@@ -70,7 +70,9 @@ lcd03
 format : **lcd04**
 there is no argument for this command. It shuts the back light of the LCD off.
 If the LCD was in automatic mode, it switches to temporary managed mode.
-example :
+Since v1.0.
+
+Example :
 ```
 lcd04
 ``` 
@@ -79,8 +81,9 @@ lcd04
 format : **lcd05**
 there is no argument for this command. It turns the back light of the LCD on.
 If the LCD was in automatic mode, it switches to temporary managed mode.
+Since v1.0.
 
-example :
+Example :
 ```
 lcd05
 ``` 
@@ -98,12 +101,14 @@ X must be a single character, and the value must be within this list :
 * **1**=normal (the system outputs things when asked, normal behaviour)
 * **2**=errors (same as normal, and errors are also printed on the serial port)
 * **3**=debug  (the system prints all of the above, but also messages for most of the actions)
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 verbo
 ``` 
-example setting :
+Example setting :
 ```
 verbo:1
 ``` 
@@ -113,12 +118,14 @@ format : **lcdto:XX**
 XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the LCD.
 It does not affect managed mode. X can be any size.
 value in seconds.
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 lcdto
 ``` 
-example setting :
+Example setting :
 ```
 lcdto:120
 ``` 
@@ -129,12 +136,14 @@ Sets the mode for the LCD, between auto, managed and temporary managed. The valu
 * 0=AUTO      	     (fully auto mode)
 * 1=MANAGED          (managed by the pi)
 * 2=TEMPO_MANAGED    (temporarily managed by the pi)
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 lcdmd
 ``` 
-example setting :
+Example setting :
 ```
 lcdmd:1
 ``` 
@@ -145,12 +154,14 @@ format : **ligto:XX**
 XX is the time in seconds after which the system switch from temporary managed mode to auto mode for the lights.
 It does not affect managed mode. X can be any size.
 value in seconds.
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 ligto
 ``` 
-example setting :
+Example setting :
 ```
 ligto:3600
 ``` 
@@ -161,12 +172,14 @@ Sets the mode for the lights , between auto, managed and temporary managed. The 
 * 0=AUTO      	     (fully auto mode)
 * 1=MANAGED          (managed by the pi)
 * 2=TEMPO_MANAGED    (temporarily managed by the pi)
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 ligmd
 ``` 
-example setting :
+Example setting :
 ```
 ligmd:0
 ``` 
@@ -175,12 +188,14 @@ ligmd:0
 format : **liqft:XX**
 XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
 value in milliseconds, delay between 2 modifications of thePWM rate.
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 liqft
 ``` 
-example setting :
+Example setting :
 ```
 liqft:50
 ``` 
@@ -189,12 +204,14 @@ liqft:50
 format : **lisft:XX**
 XX is the slow fade time, used for normal fade operations (when auto turning on, for instance). X can be any size.
 value in milliseconds, delay between 2 modifications of thePWM rate.
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 lisft
 ``` 
-example setting :
+Example setting :
 ```
 lisft:7000
 ``` 
@@ -202,12 +219,14 @@ lisft:7000
 ### lights turn on hour in auto mode : ligh1
 format : **ligh1:XX**
 XX is the hour of the day at which the system should start fading out in AUTO mode(int).
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 ligh1
 ``` 
-example setting :
+Example setting :
 ```
 ligh1:08
 ``` 
@@ -215,12 +234,14 @@ ligh1:08
 ### lights turn off hour in auto mode : ligh2
 format : **ligh2:XX**
 XX is the hour of the day at which the system should start fading out in AUTO mode(int).
+The returned value is a int.
+Since v1.0.
 
-example reading :
+Example reading :
 ```
 ligh2
 ``` 
-example setting :
+Example setting :
 ```
 ligh2:20
 ``` 
@@ -230,12 +251,14 @@ format : **lisqf:XX**
 XX is the ID of the light to set to quick fade speed.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
+The returned value is a int.
+since v1.0
 
-example reading :
+Example reading :
 ```
 lisqf
 ``` 
-example setting :
+Example setting :
 ```
 lisqf:01
 ``` 
@@ -246,12 +269,14 @@ format : **lissf:XX**
 XX is the ID of the light to set to slow fade speed.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
+The returned value is a int.
+since v1.0
 
-example reading :
+Example reading :
 ```
 lissf
 ``` 
-example setting :
+Example setting :
 ```
 lissf:00
 ``` 
@@ -265,11 +290,11 @@ numbering thus begins at 1 here.
 YY is the desired fade speed, in milliseconds.
 YY can be any size (within reason), positive value.
 
-example reading :
+Example reading :
 ```
 lisfs
 ``` 
-example setting :
+Example setting :
 ```
 lisfs:01:500
 ``` 
@@ -282,7 +307,7 @@ XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 
-example :
+Example :
 ```
 li_fi:00
 ``` 
@@ -293,7 +318,7 @@ XX is the ID of the light to fade.
 If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 
-example :
+Example :
 ```
 li_fo:02
 ``` 
@@ -305,7 +330,7 @@ If XX==00, all lights will be affected.
 numbering thus begins at 1 here.
 Y is the desired status, 0 for off, 1 for on
 
-example :
+Example :
 ```
 liset:00:1
 ``` 
@@ -317,8 +342,10 @@ format : **getTC:XX**
 XX is the ID of the temperature sensor to print.
 If XX==00, all sensors will be printed at once, separated by a semicolon  ';'.
 numbering thus begins at 1 here.
+The returned value is a float, with 2 decimals.
+since v1.1
 
-example :
+Example :
 ```
 getTC:01
 ``` 
@@ -330,7 +357,7 @@ As of now, only one DHT sensor is supported, so no arguments are required.
 The returned value is a float, with 2 decimals.
 since v1.1
 
-example :
+Example :
 ```
 getTA
 ``` 
@@ -342,7 +369,7 @@ As of now, only one DHT sensor is supported, so no arguments are required.
 The returned value is an int, from 0 to 100 %.
 since v1.1
 
-example :
+Example :
 ```
 getH1
 ``` 
@@ -354,7 +381,7 @@ As of now, only one DHT sensor is supported, so no arguments are required.
 The returned value is an float, with 2 decimals. This value is computed on the Arduino from the temperature and the humidity. It was included in the Adafruit library for the DHT sensors, so we included it, but it could be computed on the Raspberry Pi.
 since v1.1
 
-example :
+Example :
 ```
 getHI
 ``` 
