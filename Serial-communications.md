@@ -8,6 +8,31 @@ of the verbosity setting.
 In order to communicate with the Arduino part, one can simply plug the USB cable, put the "don't reset on serial connection " jumper, and open the serial port at 115200 bauds, with a 0.05s timeout, then send commands.
 
 Now, we'll describe the communication protocol used.
+## RGB LED indicators commands
+### setting LED color
+format :**led01:LN:RRR:GGG:BBB**
+LN represents the Led Number, from 0 to N-1, and it has to be on 2 chars. RRR, GGG, and BBB are the intensity of the Red, Green, and Blue channels.
+It has to be on 3 chars, with 000 being the channel off, and 255 the max value, with the channel fully on.
+LN starts at 0, but this will probably change in next version, beginning at 01, and 00 being reserved to set all LED to some state, in order to have an uniform behaviour of all commands.
+since v1.1
+
+example : 
+```
+led01:01:128:000:128
+``` 
+### setting all LEDs color (soon to be deprecated)
+format :**led00:RRR:GGG:BBB**
+Unlike the previous command, there is no need to pass down the led number
+RRR, GGG, and BBB are the intensity of the Red, Green, and Blue channels.
+It has to be on 3 chars, with 000 being the channel off, and 255 the max value, with the channel fully on.
+We are considering removing this command, so please don't use it in your programs until we have stated on this matter.
+since v1.1
+
+example : 
+```
+led00:000:255:000
+``` 
+
 ## lcd commands
 ### printing something on a line : lcd01
 format :**lcd01:RR:CL:MESSAGE**
