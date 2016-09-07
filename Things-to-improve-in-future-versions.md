@@ -1,5 +1,17 @@
 # Things that could be improved on RLieh
 
+## Commands to add
+* commands to set the time of the RTC
+* commands to set the date of the RTC
+* return the number of connected temp sensors
+* return if a DHT sensor is connected
+* return the type of DHT sensor
+### Coming in V1.2
+* return the status of the lights
+* set the maximum light level
+* get the set maximum light level
+
+
 ## remember the previous exact light status before a power loss
 On a power loss, the lights reverts to default mode, which is off.
 If needs be, they will fade in again. However, if the fade time is set
